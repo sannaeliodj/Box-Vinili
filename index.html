@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PLAYLIST BOX 90-93</title>
+<style>
+    body{font-family:Arial,Helvetica,sans-serif;background:#111;color:#fff;margin:0;padding:20px}
+    .container{max-width:1000px;margin:0 auto}
+    h1{margin:0 0 12px}
+    #player{width:100%;margin-bottom:16px}
+    #playlist{list-style:none;padding:0;margin:0}
+    .song-item{display:flex;align-items:center;gap:12px;padding:8px;border-bottom:1px solid #222;cursor:pointer}
+    .song-item:hover{background:#1a1a1a}
+    .song-item.active{background:#254a5a}
+    .thumb{width:60px;height:60px;object-fit:cover;border-radius:6px;background:#333}
+    .title{flex:1;word-break:break-word}
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>PLAYLIST BOX 90-93</h1>
+  <audio id="player" controls></audio>
+  <ul id="playlist"></ul>
+</div>
+
+<script>
+// --- lista tracce (nomi SENZA estensione) ---
+const tracks = [
+"2 Unlimited No Limit (Radio Edit No Rap)",
+"2 Unlimited Tribal Dance",
+"49ers - Got To Be Free (Radio Mix)",
+"Ace Of Base All That She Wants (12inch Version) 94bpm",
+"Ace Of Base The Sign",
+"Aladino Brothers in the Space (Grunge Happy Mix)",
+"Aladino Make It Right Now",
+"Black Box Everybody Everybody (Le Freak Mix)",
+"Black Box Ride On Time (The Original)",
+"Black Machine How Gee (Radio Edit)",
+"Bliss Team Featuring Jeffrey Jey People Have The Power (The Original Mix)",
+"Captain Hollywood Project Impossible (Extended Version)",
+"Captain Hollywood Project More And More (Radio Mix)",
+"CO.RO. feat. Taleesa Because The Night (T.L.S. Mix)",
+"Crystal Waters Gypsy Woman (La Da Dee) (Strip To The Bone Mix)",
+"Culture Beat Got To Get It (Raw Deal Mix)",
+"Culture Beat Take Me Away (Extended Mix)",
+"Double Dee, Dany Found Love (feat. Dany) (House Version)",
+"East Side Beat Ride Like The Wind (Extended Mix)",
+"FPI Project Come On (and Do It) (radio mix)",
+"FPI Project Everybody (All over the World) [Radio Version]",
+"Fargetta Music",
+"Haddaway What Is Love (12\" Mix)",
+"Heavy D. & The Boyz Now That We Found Love (Club Version)",
+"Jaydee Plastic Dreams",
+"Jinny Feel The Rhythm",
+"Joy Salinas Bip Bip (Fargetta Remix)",
+"Joy Salinas People Talk (Road Edit Mix)",
+"Joy Salinas Rockin' Romance",
+"Londonbeat I've Been Thinking About You (C'est Wot Mix)",
+"Lonnie Gordon Gonna Catch You [Pub Mix]",
+"Los Del Rio Macarena (Bayside Boys Remix)",
+"M People Moving On Up (M People Master Mix)",
+"Molella Confusion (Eternal Mix)",
+"Netzwerk Send Me An Angel (Interface Mix)",
+"Nikita Eterna Divina",
+"PROMO MIX - Ace Of Base Happy Nation (12\" Version)",
+"PROMO MIX - ICE MC Take Away The Colour (Hf Mix)",
+"R.E.M. Losing My Religion",
+"Robin S. Show Me Love (StoneBridge Club Mix)",
+"Seal Crazy",
+"Snap! - Rhythm Is A Dancer (12'' mix)",
+"Snap! PROMO MIX - Cult Of Snap!",
+"Snap! The Power",
+"Sonia Davis - Bette Davis Eyes",
+"Stefano Secchi feat. Orlando Johnson - Keep on Jammin'",
+"Stefano Secchi Featuring Orlando Johnson I Say Yeah (Curiosity Mix)",
+"Technotronic Featuring Felly Pump Up The Jam (Vocal Attack)",
+"The Outhere Brothers Pass The Toilet Paper (WhoDidIt Remix)",
+"Twenty 4 Seven Feat. MC Fixx It I Can't Stand It (Hip House Remix)"
+];
+
+// Se index.html è NELLA STESSA CARTELLA dei file, folder = "" (vuoto)
+const folder = ""; // lascia vuoto se index.html è nella stessa cartella dei .mp3/.jpg
+
+const playlistEl = document.getElementById("playlist");
+const player = document.getElementById("player");
+
+// immagine placeholder (creane una nella cartella o lascia un colore di sfondo)
+const placeholder = "placeholder.jpg"; // opzionale: crea un placeholder.jpg nella cartella o metti "" per non usarlo
+
+function makeSafePath(name, ext){
+    // costruisce e codifica il percorso: es. "Nome file.mp3"
+    return encodeURI(folder + name + "." + ext);
+}
+
+tracks.forEach(name => {
+    const li = document.createElement("li");
+    li.className = "song-item";
+
+    const jpg = makeSafePath(name, "jpg");
+    const mp3 = makeSafePath(name, "mp3");
+
+    // thumbnail con fallback
+    const img = document.createElement("img");
+    img.className = "thumb";
+    img.src = jpg;
+    img.alt = name;
+    img.onerror = function(){
+        if (placeholder) this.src = placeholder;
+        else this.style.display = "none";
+    };
+
+    const span = document.createElement("div");
+    span.className = "title";
+    span.textContent = name;
+
+    li.appendChild(img);
+    li.appendChild(span);
+
+    li.addEventListener("click", () => {
+        // assegna sorgente e avvia
+        player.src = mp3;
+        player.load();
+        // alcuni browser non riproducono automaticamente senza interazione,
+        // ma qui l'utente ha già cliccato quindi play dovrebbe partire.
+        player.play().catch(()=>{/* play potrebbe essere bloccato */});
+
+        // stato attivo
+        document.querySelectorAll(".song-item").forEach(n=>n.classList.remove("active"));
+        li.classList.add("active");
+        // scorri in alto per vedere il player
+        window.scrollTo({top:0,behavior:"smooth"});
+    });
+
+    playlistEl.appendChild(li);
+});
+</script>
+</body>
+</html>
